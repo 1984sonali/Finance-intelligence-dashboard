@@ -150,48 +150,7 @@ src/finsight/         Validation, loading, anomaly, and commentary code
 tests/                Basic pytest coverage
 ```
 
-## How to Run Locally
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-make all
-streamlit run app/streamlit_app.py
-```
-
-If `make` is not available on Windows, run:
-
-```powershell
-python -c "import sys; sys.path.insert(0, 'src'); from finsight.validate import main; main()"
-python -c "import sys; sys.path.insert(0, 'src'); from finsight.load_duckdb import main; main()"
-cd dbt_finance
-dbt run --profiles-dir .
-cd ..
-python -c "import sys; sys.path.insert(0, 'src'); from finsight.anomalies import main; main()"
-python -c "import sys; sys.path.insert(0, 'src'); from finsight.commentary import main; main()"
-streamlit run app/streamlit_app.py
-```
-
-## Tests and Verification
-
-```powershell
-cd dbt_finance
-dbt run --profiles-dir .
-dbt test --profiles-dir .
-cd ..
-pytest
-ruff check app src tests
-```
-
-Expected core outputs:
-
-- `data/processed/finsight.duckdb`
-- `outputs/dq/dq_exceptions.csv`
-- `outputs/dq/dq_summary.csv`
-- `outputs/anomalies.csv`
-- `outputs/board_summary/monthly_cfo_commentary.md`
-- `outputs/board_summary/monthly_cfo_commentary.txt`
 
 ## What This Project Demonstrates
 
